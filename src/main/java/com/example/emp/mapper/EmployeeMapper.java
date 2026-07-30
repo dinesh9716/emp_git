@@ -2,6 +2,7 @@ package com.example.emp.mapper;
 
 
 import com.example.emp.dto.request.EmployeeRequestDTO;
+import com.example.emp.dto.response.EmpNoSalDTO;
 import com.example.emp.dto.response.EmployeeResponseDTO;
 import com.example.emp.entity.Employee;
 import org.springframework.stereotype.Component;
@@ -27,6 +28,14 @@ public class EmployeeMapper {
                 .lastName(employee.getLastName())
                 .email(employee.getEmail())
                 .salary(employee.getSalary())
+                .build();
+    }
+    public EmpNoSalDTO NoSalary(Employee employee) {
+        return EmpNoSalDTO.builder()
+                .id(employee.getId())
+                .firstName(employee.getFirstName())
+                .lastName(employee.getLastName())
+                .email(employee.getEmail())
                 .build();
     }
 
