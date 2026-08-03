@@ -9,12 +9,17 @@ import com.example.emp.mapper.EmployeeMapper;
 import com.example.emp.repository.EmployeeRepository;
 import com.example.emp.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class EmployeeServiceImpl implements EmployeeService {
 
     private final EmployeeRepository employeeRepository;
@@ -48,6 +53,12 @@ public class EmployeeServiceImpl implements EmployeeService {
                  .map(employeeMapper::NoSalary)
                  .toList();
     }
+    @Override
+    public Page<EmployeeResponseDTO> getAllEmployees(int page, int size) {
+        Pageable pageable= PageRequest.of(page, size);
+        return employeeRepository.findAll(pageable)
+                .map(employeeMapper::toResponse);
+    }
 
     @Override
     public EmployeeResponseDTO updateEmployee(Long id, EmployeeRequestDTO request) {
@@ -65,5 +76,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee employee=employeeRepository.findById(id).orElseThrow(() -> new RuntimeException("emp not found"));
         employeeRepository.delete(employee);
     }
+
+
 
 }

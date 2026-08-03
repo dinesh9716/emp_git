@@ -7,6 +7,7 @@ import com.example.emp.payload.ApiResponse;
 import com.example.emp.service.EmployeeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -57,6 +58,7 @@ public class EmployeeController {
                 .body(apiResponse);
 
     }
+
     @GetMapping("/{id}")
     public EmployeeResponseDTO getEmployeById(@PathVariable Long id) {
         return employeeService.getEmployeeById(id);
@@ -78,10 +80,34 @@ public class EmployeeController {
             @Valid @RequestBody EmployeeRequestDTO request) {
         return employeeService.updateEmployee(id, request);
     }
+
     @DeleteMapping("/{id}")
     public String deleteEmp(@PathVariable Long id) {
         employeeService.deleteEmp(id);
         return "emp deleted";
     }
 
+    @GetMapping
+    public ResponseEntity<ApiResponse<org.springframework.data.domain.Page<EmployeeResponseDTO>>> getAllEmployees(
+            @RequestParam(defaultValue = "8") int page,
+            @RequestParam(defaultValue = "5") int size) {
+        Page<EmployeeResponseDTO> employees=employeeService.getAllEmployees(page,size);
+        ApiResponse<Page<EmployeeResponseDTO>> response=ApiResponse.<Page<EmployeeResponseDTO>>builder()
+                .success(true)
+                .message("employee fetched successfully")
+                .data(employees)
+                .build();
+        return ResponseEntity.ok(response);
+
+    }
+
+    @GetMapping
+    public ResponseEntity<EmployeeResponseDTO> getAllemps
+            (@RequestParam(defaultValue = "0") int page,
+             @RequestParam(defaultValue = "5") int size){
+        Page<EmployeeResponseDTO> employees=employeeService.getAllEmployees(page, size);
+
+
+
+    }
 }
